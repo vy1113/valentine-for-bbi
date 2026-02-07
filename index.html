@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For my bbi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#8b0000;
+    font-family:'EB Garamond',serif;
+    overflow-x:hidden;
+    color:#fff;
+    text-align:center;
+}
+html, body {
+    scroll-behavior: smooth;
+}
+
+/* COMMON */
+.hidden{display:none}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* AUDIO */
+audio{display:none}
+
+/* FLOATING EMOJI */
+.emoji{
+    position:fixed;
+    bottom:-40px;
+    font-size:26px;
+    animation:floatUp 6s linear infinite;
+    pointer-events:none;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-110vh);opacity:0}
+}
+
+/* INTRO */
+#intro{height:100vh}
+
+.envelope{
+    background:#fff;
+    padding:60px 100px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.envelope h1{
+    color:#0b2c6d;
+    font-size:80px;
+    margin:0;
+}
+
+.envelope span{
+    font-size:35px;
+    color:#c40000;
+    font-style:italic;
+}
+
+/* NOTE */
+.note{
+    background:#fff;
+    color:#c40000;
+    padding:0 60px;
+    border-radius:15px;
+    margin-top:30px;
+
+    font-size:40px;
+    font-style:italic;
+
+    height:140px;
+
+    display:none;                
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    white-space:nowrap;
+}
+
+/* DISCOVER */
+.discover{
+    margin-top:25px;
+    font-size:25px;
+    color:#fff;          /* ✅ ĐỔI SANG MÀU TRẮNG */
+    cursor:pointer;
+}
+
+/* GALLERY */
+#gallery{min-height:100vh;padding:50px}
+
+.tap{
+    font-size:45px;
+    margin-bottom:30px;
+}
+
+.images{
+    display:flex;
+    gap:90px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.images img{
+    width:360px;         /* ✅ TO HƠN */
+    cursor:pointer;
+    transition:transform .4s ease;
+}
+
+.images img:hover{
+    transform:scale(1.1); /* ✅ ZOOM KHI HOVER */
+}
+
+/* POPUP */
+#popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+#popup img{
+    max-width:96%;        /* ✅ PHÓNG TO HƠN */
+    max-height:94vh;
+}
+
+.arrow{
+    position:absolute;
+    font-size:42px;
+    cursor:pointer;
+    color:#fff;
+}
+.left{left:40px}
+.right{right:40px}
+.close{top:25px;right:25px}
+
+/* NEXT */
+.next{
+    position:fixed;
+    bottom:20px;
+    right:40px;
+    background:#fff;
+    color:#c40000;       /* ✅ NEXT MÀU ĐỎ */
+    padding:12px 28px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:20px; 
+}
+
+/* END */
+#end {
+    display: none;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* ⭐ căn giữa dọc */
+    align-items: center;       /* ⭐ căn giữa ngang */
+
+    position: relative;
+}
+
+/* LILY */
+.lily{
+    position:absolute;
+    top:60px;           /* ✅ DỊCH XUỐNG */
+    left:50%;
+    transform:translateX(-50%);
+    width:820px;
+    opacity:.35;
+}
+
+/* PHOTOS */
+.photos{
+    display:flex;
+    justify-content:center;
+    gap:98px;
+    margin-top:70px;    /* 🔥 nhỏ lại vì đã căn giữa */
+    position:relative;
+    z-index:2;
+}
+
+.photo{
+    background:#fff;
+    padding:10px;
+    width:260px;
+}
+.photo.left{transform:rotate(-6deg)} 
+.photo.right{transform:rotate(6deg)}
+
+/* END TEXT */
+.end-text{
+    margin-top:90px;
+    font-size:40px;
+    font-style:italic;
+    text-align:center;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="wishlist.mp3" loop></audio>
+
+<!-- INTRO -->
+<div id="intro" class="center">
+    <div class="envelope" onclick="openLetter()">
+        <h1>To my bbi ❤️</h1> 
+        <p> </p>
+        <span>~ OPEN ~</span>
+    </div>
+
+    <div id="introNote" class="note hidden"></div>
+    <div id="discover" class="discover hidden" onclick="goGallery()">
+        Read & discover more 💕 →
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="hidden">
+    <div class="tap">💌 Tap to read 💌</div>
+
+    <div class="images">
+        <img src="letter1.jpg" onclick="openPopup(0)">
+        <img src="letter2.jpg" onclick="openPopup(1)">
+        <img src="letter3.jpg" onclick="openPopup(2)">
+    </div>
+
+    <div class="next" onclick="goEnd()">Next →</div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="center">
+    <span class="arrow left" onclick="change(-1)">←</span>
+    <img id="popupImg">
+    <span class="arrow right" onclick="change(1)">→</span>
+    <span class="arrow close" onclick="closePopup()">✕</span>
+</div>
+
+<!-- END -->
+<div id="end" class="hidden center">
+    <img src="lily.png" class="lily">
+
+    <div class="photos">
+        <div class="photo left">
+    <div class="photo-inner">
+        <img src="photo1.jpg" width="100%">
+    </div>
+</div>
+
+<div class="photo right">
+    <div class="photo-inner">
+        <img src="photo2.jpg" width="100%">
+    </div>
+</div>
+    </div>
+
+    <div id="endText" class="end-text"></div>
+</div>
+
+<script>
+const introText="This is a small letter from me to you, my baby 💗";
+const endText="I love you and Happy Valentine, bbi! 💕🐱";
+const images=["letter1.jpg","letter2.jpg","letter3.jpg"];
+let idx=0;
+
+window.onload = () => {
+    // ÉP LUÔN VỀ ĐẦU
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    // RESET SECTION
+    intro.style.display = "flex";
+    gallery.classList.add("hidden");
+    end.style.display = "none";
+
+    // RESET INTRO
+    document.querySelector(".envelope").style.display = "block";
+    introNote.innerHTML = "";
+    introNote.style.display = "none";
+    discover.classList.add("hidden");
+
+    // RESET POPUP
+    popup.style.display = "none";
+
+    // NGĂN EMOJI CŨ
+    document.querySelectorAll(".emoji").forEach(e => e.remove());
+};
+
+/* TYPE */
+function type(el,text,i=0){
+    if(i<text.length){
+        el.innerHTML+=text[i];
+        setTimeout(()=>type(el,text,i+1),50);
+    }
+}
+
+/* EMOJI */
+function spawnEmoji(){
+    const e=document.createElement("div");
+    e.className="emoji";
+    e.innerText=Math.random()>0.5?"💖":"🐱";
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6000);
+}
+
+/* INTRO */
+function openLetter(){
+    document.querySelector(".envelope").style.display="none";
+
+    const note=document.getElementById("introNote");
+    note.style.display="flex";   // ⭐ bật flex tại thời điểm cần
+    
+    type(note,introText);
+
+    document.getElementById("discover").classList.remove("hidden");
+    document.getElementById("bgm").play();
+    setInterval(spawnEmoji,500);
+}
+
+/* GALLERY */
+function goGallery(){
+    intro.style.display="none";
+    gallery.classList.remove("hidden");
+}
+
+/* POPUP */
+function openPopup(i){
+    idx=i;
+    popup.style.display="flex";
+    popupImg.src=images[idx];
+}
+function change(s){
+    idx=(idx+s+images.length)%images.length;
+    popupImg.src=images[idx];
+}
+function closePopup(){popup.style.display="none";}
+
+/* END */
+function goEnd(){
+    gallery.style.display = "none";
+
+    end.style.display = "flex";   // BẬT ENDING
+    end.scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("endText").innerHTML = "";
+    type(document.getElementById("endText"), endText);
+}
+</script>
+
+</body>
+</html>
